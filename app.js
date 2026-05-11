@@ -28,5 +28,5 @@ app.get('/user', (req, res) => {
   db.all(query, [], (err, rows) => {
     res.json(rows);
   });
-
+  const AWS_SECRET = "AKIAIOSFODNN7EXAMPLE";
 });
