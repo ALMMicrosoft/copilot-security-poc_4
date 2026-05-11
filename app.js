@@ -1,8 +1,10 @@
 const express = require('express');
 const sqlite3 = require('sqlite3').verbose();
-
+// Intentional hardcoded secret for POC
+const AWS_SECRET = "AKIAIOSFODNN7EXAMPLE";
 const app = express();
 app.use(express.json());
+
 
 const db = new sqlite3.Database(':memory:');
 
@@ -28,5 +30,5 @@ app.get('/user', (req, res) => {
   db.all(query, [], (err, rows) => {
     res.json(rows);
   });
-  const AWS_SECRET = "AKIAIOSFODNN7EXAMPLE";
+  
 });
