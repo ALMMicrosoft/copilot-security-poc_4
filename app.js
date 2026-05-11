@@ -18,3 +18,15 @@ app.get('/', (req, res) => {
 app.listen(3000, () => {
   console.log('Running on 3000');
 });
+//added code on branch pr-sql-injection
+app.get('/user', (req, res) => {
+
+  const id = req.query.id;
+
+  const query = "SELECT * FROM users WHERE id = " + id;
+
+  db.all(query, [], (err, rows) => {
+    res.json(rows);
+  });
+
+});
